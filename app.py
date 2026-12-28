@@ -202,27 +202,44 @@ st.markdown("""
 
 # ---------- Sidebar ----------
 
+BOOKS = {
+    "The Way of Kings": {
+        "number": 1,
+        "chapters": 75
+    },
+    "Words of Radiance": {
+        "number": 2,
+        "chapters": 89
+    }
+}
+
 with st.sidebar:
 
-    st.markdown("## ✧ Spanreed")
+    st.markdown("## ✧ THE ARCHIVES")
     st.markdown("---")
 
     book = st.selectbox(
         "Select your book",
-        ["The Way of Kings"]
+        list(BOOKS.keys())
     )
 
-    chapter = st.number_input(
+    book_number = BOOKS[book]["number"]
+    total_chapters = BOOKS[book]["chapters"]
+
+    chapter = st.selectbox(
         "Your current chapter",
-        min_value=0,
-        value=1,
-        step=1
+        options=list(range(0, total_chapters + 1)),
+        index=1,
+        format_func=lambda x: (
+            "Prologue (0)" if x == 0
+            else f"Chapter {x}"
+        )
     )
 
     st.markdown("---")
 
     st.caption(
-        "The spanreed shall reveal only "
+        "The archives shall reveal only "
         "what you have read."
     )
 
@@ -241,7 +258,6 @@ with st.sidebar:
         """,
         unsafe_allow_html=True
     )
-
 
 # ---------- Main heading ----------
 
@@ -326,7 +342,7 @@ if question:
 
             answer = ask_gemini(
                 question=question,
-                book=1,
+                book=book_number,
                 chapter_no=int(chapter)
             )
 
